@@ -1,0 +1,284 @@
+/* CSS Variables */
+:root {
+    --color-accent: #ee6c4d;           /* Accent color (warm orange) */
+    --background-accent: rgba(238, 108, 77, 0.1); /* Accent background with alpha */
+    --color-highlight: #e0fbfc;        /* Highlight text color (light cyan) */
+    --color-primary-bg: #293241;       /* Dark background base (navy-blue) */
+    --color-secondary-bg: #3d5a80;     /* Secondary background or overlays (blue) */
+    --color-muted-bg: #98c1d9;         /* Muted background elements (soft blue) */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Sora', sans-serif;
+}
+
+body {
+    background-color: var(--color-primary-bg);
+    color: var(--color-highlight);
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 6rem;
+}
+
+p {
+    line-height: 1.4rem;
+}
+
+p::selection,
+h1::selection,
+h2::selection,
+h3::selection,
+h4::selection,
+h5::selection,
+h6::selection {
+    background-color: var(--color-accent);
+    color: #172554; /* Dark text for good contrast on selection */
+    transition-duration: 300ms;
+}
+
+.underlay {
+    position: fixed;
+    background: var(--color-secondary-bg);
+    opacity: 0.3;
+    inset: 0;
+}
+
+header,
+main,
+footer {
+    z-index: 100;
+    position: relative;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 400px;
+}
+
+header h1,
+header h4,
+.lighttext {
+    color: var(--color-highlight);
+}
+
+header a {
+    text-decoration: none;
+}
+
+header h1 {
+    font-weight: 600;
+}
+
+header h4 {
+    font-weight: 400;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+section h2 {
+    text-transform: uppercase;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.sticky-header {
+    position: sticky;
+    top: 0;
+    padding: 1rem 0;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.sticky-header h2 {
+    position: relative;
+    z-index: 3; /* Above the ::before overlay */
+}
+
+.sticky-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-secondary-bg);
+    opacity: 0.9;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.about-contents {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.anchor-text {
+    text-decoration: none;
+    color: var(--color-highlight);
+    transition-duration: 200ms;
+}
+
+.anchor-text:hover {
+    color: var(--color-accent);
+}
+
+.experience-contents,
+.project-contents {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.experience-card,
+.project-card {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.tenure {
+    opacity: 0.8;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--color-highlight);
+}
+
+.experience-card {
+    font-size: 0.9rem;
+    gap: 0.5rem;
+}
+
+.project-card {
+    gap: 2rem;
+}
+
+.card-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.card-header {
+    font-weight: 400;
+    font-size: 1.2rem;
+    color: var(--color-highlight);
+}
+
+.tag-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag {
+    padding: 0.25rem 1rem;
+    border-radius: 0.25rem;
+    color: var(--color-muted-bg);
+    background: var(--background-accent);
+    opacity: 0.9;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.project-image {
+    max-width: 250px;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    order: 2;
+    border-radius: 0.5rem;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-stat {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-decoration: none;
+    color: var(--color-highlight);
+}
+
+.project-museum-link {
+    position: relative;
+    color: var(--color-highlight);
+    text-decoration: none;
+    transition-duration: 200ms;
+    margin-right: auto;
+}
+
+.project-museum-link span {
+    transition-duration: 200ms;
+}
+
+.project-museum-link:hover span {
+    padding-left: 0.5rem;
+}
+
+.project-museum-link::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-highlight);
+    bottom: 0;
+    left: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition-duration: 200ms;
+}
+
+.project-museum-link:hover::after {
+    transform: scaleX(1);
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    color: var(--color-highlight);
+}
+
+.scroll-to-top {
+    text-decoration: none;
+    color: var(--color-accent);
+    background: var(--background-accent);
+    padding: 1rem;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    overflow: hidden;
+    transition-duration: 200ms;
+}
+
+.scroll-to-top:hover {
+    color: var(--color-highlight);
+    background: var(--color-secondary-bg);
+}

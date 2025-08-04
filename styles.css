@@ -1,21 +1,15 @@
 /* CSS Variables */
 :root {
     --color-accent: #6fffe9;
+    --background-accent: rgba(45, 212, 191, 0.1);
     --color-highlight: #f8f8f8;
 }
 
-/*
-Colors 
-E63946
-F1FAEE
-A8DADC
-457B9D
-1D3557
+html {
+    scroll-behavior: smooth;
 
-  background-color: #2b2d42;
-    color: #a9abbb;
+}
 
-*/
 *{
     margin: 0;
     padding: 0;
@@ -76,6 +70,11 @@ header h4,
     color: var(--color-highlight);
 }
 
+a {
+  text-decoration: none;
+}
+
+
 header a {
     text-decoration: none;
 }
@@ -86,6 +85,31 @@ header h1 {
 
 header h4 {
     font-weight: 400;
+}
+
+nav {
+    display: none;
+}
+
+nav a {
+    font-size: 0.9rem;
+}
+
+.social-links-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.social-links {
+    font-size: 1.2rem;
+    color: inherit;
+    transition-duration: 200ms;
+    text-decoration: none;
+}
+
+.social-links:hover {
+    color: var(--color-highlight);
 }
 
 main {
@@ -104,6 +128,25 @@ section h2 {
     text-transform: uppercase;
     font-size: 1rem;
     font-weight: 500;
+}
+
+.sticky-header {
+    position: sticky;
+    top: 0;
+    padding: 1rem 0;
+}
+
+.sticky-header h2 {
+    position: relative;
+    z-index: 2;
+}
+
+.sticky-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #0D152A;
+    opacity: 0.8;
 }
 
 .about-contents {
@@ -157,7 +200,16 @@ section h2 {
 
 .card-header {
     font-weight: 400;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.card-header:hover {
+    color: var(--color-accent);
+}
+
+.anchor-icon {
+    padding-left: 0.5rem;
 }
 
 .tag-container {
@@ -168,9 +220,9 @@ section h2 {
 
 .tag {
     padding: 0.25rem 1rem;
-    border-radius: 0.75rem;
+    border-radius: 0.25rem;
     color: var(--color-accent);
-    background: rgba(45, 212, 191, 0.1);
+    background: var(--background-accent);
     opacity: 0.8;
     font-size: 0.8rem;
     font-weight: 400;
@@ -183,7 +235,7 @@ section h2 {
     display: grid;
     place-items: center;
     order: 2;
-    border-radius: 0.5rem;
+    border-radius: 0.25rem;
 }
 
 .project-image img {
@@ -234,4 +286,157 @@ section h2 {
 .project-museum-link:hover::after {
     /* background: var(--color-highlight); */
     transform: scaleX(1);
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+.scroll-to-top {
+    text-decoration: none;
+    color: var(--color-accent);
+    transition-duration: 200ms;
+    background: var(--background-accent);
+    padding:  1rem;
+    aspect-ratio: 1/1;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    overflow: hidden;
+    transition-duration: 200ms;
+}
+
+.scroll-to-top:hover {
+    /* background: var(--color-accent); */
+    color: var(--color-highlight);
+}
+
+
+@media (min-width: 640px) {
+    .project-card,
+    .experience-card {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card-column {
+        grid-column: span 3/span 3;
+    }
+
+    .project-image {
+        order: 0;
+    }
+
+    header {
+        max-width: unset;
+    }
+
+    header h1 {
+        font-size: 3rem;
+        font-weight: 500;
+    }
+
+    header h4,
+    nav a {
+        font-size: 1.25rem;
+        font-weight: 400;
+    }
+
+
+    header p {
+        /* font-weight: 400; */
+        max-width: 300px;
+    }
+
+     .social-links-container {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    .social-links-container i {
+        font-size: 1.5rem;
+    }
+
+}
+
+@media (min-width: 1024px) {
+    body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        row-gap: 0;
+        padding: 6rem;
+        padding-top: 0;
+        padding-bottom: 4rem;
+        
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        margin-left: auto;
+        /* background: greenyellow; */
+        height: 100vh;
+        padding-bottom: 6rem;
+    }
+
+    header h1 {
+        font-size: 3rem;
+        font-weight: 500;
+    }
+
+    header h4,
+    nav a {
+        font-size: 1.25rem;
+        font-weight: 400;
+    }
+
+
+    header p {
+        /* font-weight: 400; */
+        max-width: 300px;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 1rem;
+        margin-top: 6rem;
+    }
+
+    .social-links-container {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    .social-links-container i {
+        font-size: 2rem;
+    }
+
+    header,
+    main {
+        padding-top: 6rem;
+        max-width: 600px;
+        width: 100%;
+    }
+
+    main {
+        margin-right: auto;
+    }
+
+    .sticky-header {
+        display: none;
+    }
+
+    footer {
+        grid-column: span 2/span 2;
+        flex-direction: row;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+        margin-top: 6rem; /* Adjust the value as needed */
+    }
 }
